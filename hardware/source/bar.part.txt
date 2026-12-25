@@ -8,7 +8,7 @@ part "Sensor bar" {
   param pad_z = 6.3 mm in 5..8 mm "Height of the bar with its pad"
   sketch plan on xy(14.1 mm) { outline = rect(10 mm, 33 mm, center: [27 mm, 66 mm], corner: 2 mm) }
   plate = extrude(plan, 2 mm)
-  sketch pad_plan on xy(14.1 mm) { pad = rect(12 mm, 11 mm, center: [27 mm, 66 mm], corner: 1 mm) }
+  sketch pad_plan on xy(14.1 mm) { pad = rect(11 mm, 11 mm, center: [27 mm, 66 mm], corner: 1 mm) }
   pad = extrude(pad_plan, pad_z)
   screws = hole(plate.bottom, at: [[27 mm, -52.5 mm], [27 mm, -79.5 mm]], d: 2.8 mm)
   frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
