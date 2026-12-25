@@ -1,0 +1,17 @@
+partdown 3
+part "Sensor bar" {
+  material "PETG"
+  color "#4f8a96"
+  made by print(walls: 4, infill: 60)
+  or made by print(walls: 4, infill: 60), material "ASA"
+  // Presses the sensor's board up against the finger tunnel, through soft foam tape
+  param pad_z = 6.3 mm in 5..8 mm "Height of the bar with its pad"
+  sketch plan on xy(14.1 mm) { outline = rect(10 mm, 33 mm, center: [27 mm, 66 mm], corner: 2 mm) }
+  plate = extrude(plan, 2 mm)
+  sketch pad_plan on xy(14.1 mm) { pad = rect(12 mm, 11 mm, center: [27 mm, 66 mm], corner: 1 mm) }
+  pad = extrude(pad_plan, pad_z)
+  screws = hole(plate.bottom, at: [[27 mm, -52.5 mm], [27 mm, -79.5 mm]], d: 2.8 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame board_seat = place(origin: [27 mm, 66 mm, 21.5 mm], z: [0, 0, 1])
+  frame print_bed = place(plate.bottom, at: [27 mm, -66 mm])
+}

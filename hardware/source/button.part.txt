@@ -1,0 +1,20 @@
+partdown 3
+part "Button" {
+  material "PETG"
+  color "#d9773f"
+  made by print(walls: 4, infill: 60, layer: 0.12 mm)
+  or made by print(walls: 4, infill: 60, layer: 0.12 mm), material "ASA"
+  // rough: the usual square stem of a 12 x 12 x 7.3 mm switch. Measure yours.
+  param stem = 4 mm in 3..5 mm "Hole for the switch's square stem"
+  param d = 10 mm in 8..13 mm "Diameter"
+  // Drawn from the top of the switch's stem: z 0 is the underside of the rim, which sits below the lid
+  sketch rim_plan on xy { rim = circle(d: d + 2.6 mm) }
+  rim = extrude(rim_plan, 1 mm)
+  sketch knob_plan on xy { knob = circle(d: d) }
+  knob = extrude(knob_plan, 4.4 mm)
+  soft = chamfer(edges(knob.top, knob.sides), 0.8 mm)
+  sketch socket_plan on xy { hole = rect(stem, stem) }
+  socket = cut(socket_plan, depth: 2.5 mm, from: 0 mm - 2.5 mm)
+  frame foot = place(origin: [0, 0, 2.5 mm], z: [0, 0, 1])
+  frame print_bed = place(knob.top, at: [0, 0])
+}

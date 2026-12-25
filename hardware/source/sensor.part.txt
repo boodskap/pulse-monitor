@@ -1,0 +1,19 @@
+partdown 3
+part "Pulse and oxygen sensor board" {
+  bought
+  designation "MAX30102 board, I2C, with 1.8 V and 3.3 V regulators and a 3.3 V pull-up choice"
+  mass 2 g
+  color "#22262b"
+  // rough: 18 x 15 mm from a seller's page; the place of the chip and the parts from memory. Measure yours.
+  param board_x = 15 mm in 12..18 mm "Board width"
+  param board_y = 18 mm in 12..18.4 mm "Board length"
+  sketch plan on xy { outline = rect(board_x, board_y, corner: 0.8 mm) }
+  board = extrude(plan, 1.6 mm)
+  // The sensor chip is 5.6 x 3.3 x 1.55 mm by its data sheet
+  sketch chip_plan on board.top { chip = rect(3.3 mm, 5.6 mm) }
+  chip = extrude(chip_plan, 1.55 mm)
+  sketch parts_plan on board.top { parts = repeat(rect(2.9 mm, 1.6 mm), at: [[-4.8 mm, 4 mm], [4.8 mm, 4 mm]]) }
+  parts = extrude(parts_plan, 1.1 mm)
+  color chip.top "#7d2f35"
+  frame foot = place(board.bottom, at: [0, 0])
+}

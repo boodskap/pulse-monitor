@@ -1,0 +1,60 @@
+partdown 3
+part "Lid with screen window" {
+  use case = part("case.part")
+  material "PETG"
+  color "#ece9e1"
+  made by print(walls: 4, infill: 30)
+  or made by print(walls: 4, infill: 30), material "ASA"
+  // rough: usual size of a 0.96 inch screen module. Sellers rarely draw it, so measure yours.
+  param window_w = 24.6 mm in 20..32 mm "Window width"
+  param window_h = 13.4 mm in 10..18 mm "Window height"
+  param window_up = 1.6 mm in -4..4 mm "Window above the middle of the screen board"
+  param button_d = 10.6 mm in 8..14 mm "Hole for the button"
+  let room = case.room
+  let width = room + 2.6 mm
+  // The screen and the button are on the left, the finger tunnel is on the right
+  let left_x = -18.6 mm
+  let screen_y = 71.5 mm
+  let button_y = 49.6 mm
+  let finger_x = 27 mm
+  let sensor_y = 66 mm
+  // Covers the electronics bay, level with the pack's face
+  sketch plan on xy(21.6 mm) { outline = rect(82.8 mm, width, center: [0, 40.6 mm + width / 2]) }
+  plate = extrude(plan, 2 mm)
+  far_corners = fillet(edges(plate.back, plate.left + plate.right), 5 mm)
+  soft = chamfer(edges(plate.top, plate.sides + far_corners), 0.6 mm)
+  // Three bosses that the clamp for the screen and the switch is screwed to
+  let clamp_at = [[-35.5 mm, 73 mm], [-29.6 mm, button_y], [-7.9 mm, button_y]]
+  sketch clamp_boss_plan on xy(15.6 mm) { bosses = repeat(circle(d: 6 mm), at: clamp_at) }
+  clamp_bosses = extrude(clamp_boss_plan, 6 mm)
+  sketch clamp_pilot_plan on xy(15.6 mm) { pilots = repeat(circle(d: 2.1 mm), at: clamp_at) }
+  clamp_pilots = cut(clamp_pilot_plan, depth: 6.6 mm, from: -6.6 mm)
+  // Two bosses for the bar that presses the sensor up
+  let bar_at = [[finger_x, 52.5 mm], [finger_x, 79.5 mm]]
+  sketch bar_boss_plan on xy(16.1 mm) { bosses = repeat(circle(d: 6 mm), at: bar_at) }
+  bar_bosses = extrude(bar_boss_plan, 5.5 mm)
+  sketch bar_pilot_plan on xy(16.1 mm) { pilots = repeat(circle(d: 2.1 mm), at: bar_at) }
+  bar_pilots = cut(bar_pilot_plan, depth: 6.4 mm, from: -6.4 mm)
+  // Window over the lit part of the screen, bevelled so that it reads from the side
+  sketch window_plan on xy(23.6 mm) { window = rect(window_w, window_h, center: [left_x, screen_y + window_up], corner: 1 mm) }
+  window = cut(window_plan, depth: 2 mm)
+  window_bevel = chamfer(edges(plate.top, window.walls), 1.2 mm)
+  // The button comes through here
+  sketch button_plan on xy(23.6 mm) { hole = circle(d: button_d, center: [left_x, button_y]) }
+  button_hole = cut(button_plan, depth: 2 mm)
+  // The sensor board stands in this opening, under the finger tunnel
+  sketch sensor_plan on xy(23.6 mm) { opening = rect(19 mm, 19 mm, center: [finger_x, sensor_y], corner: 1 mm) }
+  sensor_opening = cut(sensor_plan, depth: 2 mm)
+  screws = hole(plate.top, at: [[-36.2 mm, 44.4 mm], [36.2 mm, 44.4 mm], [-36.2 mm, 38 mm + room], [36.2 mm, 38 mm + room]], d: 2.8 mm, countersink_d: 5 mm)
+  // Four screws from below hold the finger tunnel
+  tunnel_screws = hole(plate.bottom, at: [[finger_x - 11.3 mm, -52.5 mm], [finger_x + 11.3 mm, -52.5 mm], [finger_x - 11.3 mm, -78.5 mm], [finger_x + 11.3 mm, -78.5 mm]], d: 2.8 mm, countersink_d: 5 mm)
+  // why: this stays on the lid, so that whoever picks the unit up knows what it is not
+  sketch words_plan on xy(23.6 mm) {
+    a = text("NOT FOR", height: 3.2 mm, font: bold, at: [0.6 mm, 54 mm], align: center)
+    b = text("MEDICAL", height: 3.2 mm, font: bold, at: [0.6 mm, 48.6 mm], align: center)
+    c = text("USE", height: 3.2 mm, font: bold, at: [0.6 mm, 43.2 mm], align: center)
+  }
+  words = cut(words_plan, depth: 0.4 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(plate.top, at: [0, 65 mm])
+}

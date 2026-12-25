@@ -1,0 +1,219 @@
+{
+ "model": "model.json",
+ "out": "docs/images",
+ "looks": {
+  "pack": "blue",
+  "cover": "blue",
+  "clamp": "teal",
+  "button": "orange",
+  "cell": "lipo",
+  "charger": "board:90",
+  "radio": "xiao_radio",
+  "oled": "black",
+  "switch": "dark",
+  "tunnel": "dark",
+  "bar": "teal",
+  "sensor": "board:90"
+ },
+ "cutaway": {
+  "cut": [
+   "case",
+   "lid",
+   "pack",
+   "cover",
+   "clamp",
+   "tunnel",
+   "bar"
+  ],
+  "plane": {
+   "axis": "x",
+   "at": 27,
+   "remove": "+"
+  },
+  "view": [
+   1,
+   -0.62,
+   0.5
+  ],
+  "scene": [
+   {
+    "name": "table",
+    "box": [
+     120,
+     125,
+     5
+    ],
+    "at": [
+     3,
+     36,
+     -2.5
+    ],
+    "look": "wood"
+   },
+   {
+    "name": "finger",
+    "cylinder": [
+     7.4,
+     84
+    ],
+    "axis": "y",
+    "at": [
+     27,
+     35,
+     32.3
+    ],
+    "look": "#b98262"
+   }
+  ],
+  "labels": {
+   "tunnel": [
+    "Finger tunnel",
+    "keeps room light out"
+   ],
+   "finger": [
+    "Finger",
+    "nail up, resting"
+   ],
+   "sensor": [
+    "MAX30102 sensor",
+    "red and infrared light"
+   ],
+   "lid": [
+    "Lid",
+    "holds sensor and screen"
+   ],
+   "radio": [
+    "XIAO + LoRa radio",
+    "sends each reading once"
+   ],
+   "cell": [
+    "LiPo battery",
+    "1800 mAh"
+   ],
+   "pack": [
+    "Battery pack",
+    "snaps out to charge"
+   ],
+   "table": [
+    "Table",
+    "firm and level"
+   ]
+  }
+ },
+ "exploded": {
+  "rows": [
+   "tunnel",
+   "lid",
+   [
+    "button",
+    "oled",
+    "sensor"
+   ],
+   [
+    "switch",
+    "bar"
+   ],
+   "clamp",
+   "pack",
+   [
+    "cell",
+    "charger"
+   ],
+   "cover",
+   "radio",
+   "case"
+  ],
+  "shift": {
+   "pack": [
+    0,
+    20,
+    0
+   ],
+   "cell": [
+    0,
+    20,
+    0
+   ],
+   "charger": [
+    0,
+    20,
+    0
+   ],
+   "cover": [
+    0,
+    20,
+    0
+   ]
+  },
+  "labels": {
+   "lid": [
+    "Lid",
+    "printed"
+   ],
+   "button": [
+    "Button",
+    "printed",
+    "l"
+   ],
+   "oled": [
+    "OLED screen",
+    "0.96 inch, SSD1306",
+    "l"
+   ],
+   "switch": [
+    "Push switch",
+    "12 × 12 × 7.3 mm",
+    "l"
+   ],
+   "clamp": [
+    "Clamp",
+    "printed, holds the screen",
+    "l"
+   ],
+   "pack": [
+    "Pack shell",
+    "printed",
+    "r"
+   ],
+   "cell": [
+    "LiPo cell 103450",
+    "1800 mAh, protected",
+    "r"
+   ],
+   "charger": [
+    "Charger board",
+    "TP4056, USB-C",
+    "l"
+   ],
+   "cover": [
+    "Pack cover",
+    "printed",
+    "r"
+   ],
+   "radio": [
+    "XIAO + LoRa radio",
+    "nRF52840, SX1262",
+    "l"
+   ],
+   "case": [
+    "Case",
+    "printed",
+    "r"
+   ],
+   "tunnel": [
+    "Finger tunnel",
+    "printed"
+   ],
+   "sensor": [
+    "MAX30102 board",
+    "pulse and oxygen",
+    "r"
+   ],
+   "bar": [
+    "Bar",
+    "printed, holds the sensor",
+    "r"
+   ]
+  }
+ }
+}

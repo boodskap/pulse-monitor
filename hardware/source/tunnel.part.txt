@@ -1,0 +1,40 @@
+partdown 3
+part "Finger tunnel" {
+  material "PETG"
+  color "#d9773f"
+  made by print(walls: 4, infill: 30, layer: 0.16 mm)
+  or made by print(walls: 4, infill: 30, layer: 0.16 mm), material "ASA"
+  // Fits the index finger of most adults loosely. It has no spring, so that it can't pinch or hold a finger.
+  param finger_w = 21 mm in 17..22 mm "Width for the finger"
+  param finger_h = 18 mm in 15..22 mm "Height for the finger"
+  // rough: heights of the usual MAX30102 board, from memory. Measure yours: the top of the tallest part
+  // beside the sensor must stay below the pocket.
+  param chip_above = 1.3 mm in 1..1.5 mm "Room above the sensor's circuit board"
+  param window_x = 4.2 mm in 3.6..6 mm "Window width"
+  param window_y = 6.4 mm in 5.8..8 mm "Window length"
+  let mid = 27 mm
+  let sensor_y = 66 mm
+  let floor_z = 25.2 mm
+  let front = 48.5 mm
+  // The shell over the finger, from the front to the stop at the fingertip
+  sketch shell_plan on xz(-front) { outline = rect(28 mm, floor_z - 23.6 mm + finger_h + 2.6 mm, center: [mid, (23.6 mm + floor_z + finger_h + 2.6 mm) / 2], corner: [0, 0, 10 mm, 10 mm]) }
+  body = extrude(shell_plan, 32.7 mm, down: true)
+  // The way in for the finger. The far end is closed, against light and as a stop.
+  sketch bore_plan on xz(-front) { bore = rect(finger_w, finger_h, center: [mid, floor_z + finger_h / 2], corner: 8 mm) }
+  bore = cut(bore_plan, depth: 30 mm)
+  // No sharp edge where the finger goes in
+  mouth = fillet(edges(body.front, bore.walls), 1.4 mm)
+  // Room for the parts on the sensor's board, from below
+  sketch pocket_plan on xy(23.6 mm) { pocket = rect(19 mm, 19 mm, center: [mid, sensor_y], corner: 1 mm) }
+  pocket = cut(pocket_plan, depth: 0.8 mm, from: -0.8 mm)
+  // The sensor looks through here. The upper half is wider, so that the skin can come down to it.
+  sketch window_plan on xy(floor_z) { window = rect(window_x, window_y, center: [mid, sensor_y], corner: 0.4 mm) }
+  window = cut(window_plan, depth: 1.8 mm, from: -1 mm)
+  sketch flare_plan on xy(floor_z) { flare = rect(window_x + 1.2 mm, window_y + 1.2 mm, center: [mid, sensor_y], corner: 0.8 mm) }
+  flare = cut(flare_plan, depth: 1.4 mm, from: -1 mm)
+  // Four screws come from under the lid
+  sketch pilots_plan on xy(23.6 mm) { pilots = repeat(circle(d: 2.1 mm), at: [[mid - 11.3 mm, 52.5 mm], [mid + 11.3 mm, 52.5 mm], [mid - 11.3 mm, 78.5 mm], [mid + 11.3 mm, 78.5 mm]]) }
+  pilots = cut(pilots_plan, depth: 6.6 mm, from: -6.6 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(body.back, at: [mid, 34 mm])
+}

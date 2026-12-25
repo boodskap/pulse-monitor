@@ -1,0 +1,40 @@
+partdown 3
+part "Clamp" {
+  material "PETG"
+  color "#4f8a96"
+  made by print(walls: 4, infill: 40)
+  or made by print(walls: 4, infill: 40), material "ASA"
+  let mid_x = -18.6 mm
+  let screen_y = 71.5 mm
+  let button_y = 49.6 mm
+  // Carries the switch and presses the screen against the lid
+  sketch plan on xy(13.6 mm) {
+    main = rect(28 mm, 42 mm, center: [-18.6 mm, 64.2 mm], corner: 2 mm)
+    tab = rect(9 mm, 9 mm, center: [-34 mm, 73 mm], corner: 2 mm)
+    opening = rect(20 mm, 19 mm, center: [mid_x, screen_y], corner: 2 mm)
+    outline = main + tab - opening
+  }
+  plate = extrude(plan, 2 mm)
+  // Two rails for foam tape, under the bare edges of the screen board
+  sketch rails_plan on xy(15.6 mm) {
+    a = rect(2.4 mm, 18 mm, center: [mid_x - 12.4 mm, screen_y])
+    b = rect(2.4 mm, 18 mm, center: [mid_x + 12.4 mm, screen_y])
+  }
+  rails = extrude(rails_plan, 2.3 mm)
+  // Fences that keep the switch from turning
+  sketch fence_plan on xy(15.6 mm) {
+    a = rect(1.2 mm, 8 mm, center: [mid_x - 6.9 mm, button_y])
+    b = rect(1.2 mm, 8 mm, center: [mid_x + 6.9 mm, button_y])
+  }
+  fences = extrude(fence_plan, 1.6 mm)
+  // Ways down for the switch's four legs and their wires
+  sketch legs_plan on xy(15.6 mm) {
+    a = rect(8 mm, 2.8 mm, center: [mid_x, button_y - 6.4 mm], corner: 0.8 mm)
+    b = rect(8 mm, 2.8 mm, center: [mid_x, button_y + 6.4 mm], corner: 0.8 mm)
+  }
+  legs = cut(legs_plan, depth: 2 mm)
+  screws = hole(plate.bottom, at: [[-35.5 mm, -73 mm], [-29.6 mm, -button_y], [-7.9 mm, -button_y]], d: 2.8 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame switch_seat = place(origin: [mid_x, button_y, 15.6 mm], z: [0, 0, 1], x: [0, 1, 0])
+  frame print_bed = place(plate.bottom, at: [-20 mm, -64 mm])
+}

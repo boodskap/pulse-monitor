@@ -1,0 +1,19 @@
+partdown 3
+part "Screen module" {
+  bought
+  designation "OLED 0.96 inch, 128 x 64, I2C, SSD1306, 4 pins"
+  mass 5 g
+  color "#15191d"
+  // rough: board 27.3 x 27.8 mm from a maker's page. Glass and lit area placed from memory.
+  sketch board_plan on xy { board = rect(27.3 mm, 27.8 mm, corner: 1.5 mm) - repeat(circle(d: 2 mm), at: grid(center: [0, 0], count: [2, 2], step: [23.4 mm, 23.8 mm])) }
+  board = extrude(board_plan, 1.2 mm)
+  sketch glass_plan on board.top { glass = rect(26.7 mm, 19.3 mm, center: [0, -0.4 mm]) }
+  glass = extrude(glass_plan, 1.45 mm)
+  // The lit part, sunk by a hair so that it shows
+  sketch lit_plan on glass.top { lit = rect(21.74 mm, 10.86 mm, center: [0, 1.6 mm]) }
+  lit = cut(lit_plan, depth: 0.02 mm)
+  color glass.top "#101418"
+  color glass.sides "#2b3036"
+  color lit.floor "#8fd4ff"
+  frame front = place(origin: [0, 0, 2.65 mm], z: [0, 0, 1])
+}

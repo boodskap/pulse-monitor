@@ -1,0 +1,14 @@
+partdown 3
+part "Push switch" {
+  bought
+  designation "Tactile switch 12 x 12 x 7.3 mm, square stem"
+  mass 1 g
+  color "#3a3d40"
+  // rough: usual size, drawn from memory; legs left out
+  sketch plan on xy { outline = rect(12 mm, 12 mm, corner: 0.6 mm) }
+  body = extrude(plan, 4.3 mm)
+  sketch stem_plan on body.top { stem = rect(3.8 mm, 3.8 mm) }
+  stem = extrude(stem_plan, 3 mm)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame tip = place(origin: [0, 0, 7.3 mm], z: [0, 0, 1])
+}
