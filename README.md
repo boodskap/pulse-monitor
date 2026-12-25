@@ -51,7 +51,7 @@ One unit costs about **₹2,520** in parts, plus about ₹250 for the case and a
 | OLED screen 0.96 inch, 128 × 64, I2C, 4 pins, SSD1306 ([Probots](https://probots.co.in/0-96-inch-128-x-64-spi-i2c-4pin-oled-blue-display-module-ssd1306-controller.html), ₹209 plus GST) | 1 | 247 |
 | Magnetic spring contact pair, 2-pin ([Probots](https://probots.co.in/2p-magnetic-spring-loaded-pogo-pin-male-female-connector-socket-2-54-mm-pitch-dip.html)) | 1 | 149 |
 | Push switch 12 × 12 × 7.3 mm with a square stem, sold in packs of 5 to 10 | 1 pack | 50 |
-| TP4056 charger board, USB-C, with protection ([Robocraze](https://robocraze.com/products/tp4056-battery-charger-c-type-module-with-protection-1)) | 1 | 18 |
+| TP4056 charger board, USB-C, with protection ([Robocraze](https://robocraze.com/products/tp4056-battery-charger-c-type-module-with-protection-1)). Or our own [board with a temperature sensor](https://github.com/boodskap/lora-receiver/tree/main/hardware/battery-pack-pcb), which stops charging when the cell is too hot or cold. Nobody has made or tested that one yet | 1 | 18 |
 | **Case and assembly** | | **250 (est.)** |
 | PETG filament, about 85 g | | 110 |
 | M2.5 × 8 mm screws: 8 pan head, 8 countersunk | | 40 |
