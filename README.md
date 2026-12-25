@@ -28,7 +28,7 @@ There is no solar panel, because it is used indoors for a minute at a time.
 
 ## Contents
 
-[How it fits together](#how-it-fits-together) · [Parts and cost](#parts-and-cost) · [Printing](#printing) · [Wiring](#wiring) · [Circuit board](#circuit-board) · [Loading the firmware](#loading-the-firmware) · [Assembly](#assembly) · [Checking the electronics](#checking-the-electronics) · [Using it](#using-it) · [Battery life](#battery-life) · [LoRaWAN](#using-a-lorawan-gateway) · [Limits and cautions](#limits-and-cautions) · [To make this a product](#to-make-this-a-product)
+[How it fits together](#how-it-fits-together) · [Parts and cost](#parts-and-cost) · [Printing](#printing) · [Wiring](#wiring) · [Circuit board](#circuit-board) · [Loading the firmware](#loading-the-firmware) · [Assembly](#assembly) · [Checking the electronics](#checking-the-electronics) · [Using it](#using-it) · [Battery life](#battery-life) · [LoRaWAN](#using-a-lorawan-gateway) · [Limits and cautions](#limits-and-cautions) · [Packaging](#packaging) · [To make this a product](#to-make-this-a-product)
 
 ## How it fits together
 
@@ -299,6 +299,12 @@ It listens only after it has sent something, so a change can take up to 12 hours
 - **Privacy.** Readings are health data about a person. Ask that person before you send or store them. Reports to the home receiver are signed, so they cannot be forged without your key, but they are **not encrypted**: anybody nearby with a LoRa radio could read them. LoRaWAN encrypts them on the way to your network server. `SEND_READINGS = false` keeps them on the screen.
 - **Radio rules.** The home link uses 865.4 MHz, in India's licence-exempt 865 to 868 MHz band. Other countries have other rules.
 
+## Packaging
+
+![The open box from above, with the pulse monitor and its parts in their thermocol pockets](docs/images/packaging_open.png)
+
+A snug cardboard box, 145 x 140 x 100 mm inside, with pockets cut from flat thermocol (EPS) sheets. [`packaging`](packaging) has the cutting files, full-size paper patterns and a packing guide, with notes on sending the battery. It is a design: nothing has been cut or drop-tested yet.
+
 ## To make this a product
 
 This repository is meant as a starting point that a company can take further. For a health product that is a long way, and it has to begin with the medical rules, not end with them.
@@ -322,6 +328,7 @@ This repository is meant as a starting point that a company can take further. Fo
 | [`hardware`](hardware) | STL, 3MF and STEP files, the parametric source, and the circuit board in [`pcb`](hardware/pcb) |
 | [`docs`](docs) | Wiring diagram and pictures |
 | [`tests`](tests) | Checks that need no hardware: `tests/run.sh` |
+| [`packaging`](packaging) | Cardboard box and thermocol insert: cutting files, paper patterns and the packing guide |
 
 ## License
 
