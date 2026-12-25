@@ -67,6 +67,9 @@ You also need a soldering iron, a multimeter, a USB-C cable and a USB charger.
 
 The STL files in [`hardware/stl`](hardware/stl) are already turned the right way up, and none needs supports. [The 3MF file](hardware/pulse_monitor_plate.3mf) holds all eight parts. [The STEP file](hardware/pulse_monitor.step) and [the parametric source](hardware/source) are there for changes.
 
+> [!WARNING]
+> **Don't print `case`, `pack_shell` and `pack_cover` yet.** The screw holes for the pack's cover are too shallow in this version, and a corrected one is being made for all our indoor sensors. The other five parts can be printed.
+
 | File | Copies | Notes |
 |---|---|---|
 | `case` | 1 | |
