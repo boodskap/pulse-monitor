@@ -153,12 +153,10 @@ The program loads from the Arduino IDE over USB-C. **Fit the antenna before you 
 
 1. In Preferences, add this board address: `https://files.seeedstudio.com/arduino/package_seeeduino_boards_index.json`
 2. In Boards Manager, install **Seeed nRF52 Boards**. In Library Manager, install **RadioLib 8.0.0** and **U8g2**.
-3. Change the 16 numbers of `LINK_KEY` in [`config.h`](firmware/pulse_monitor/config.h) to the ones in your receiver. The key in this repository is public, so anybody could pose as your sensor with it. Do not publish yours. This prints a new one, if you have Python:
-   ```sh
-   python3 -c "import secrets; print(', '.join('0x%02X' % b for b in secrets.token_bytes(16)))"
-   ```
-4. Decide whether readings may leave the unit. With `SEND_READINGS = false` in the same file, they stay on the screen. See [privacy](#limits-and-cautions).
-5. Open `firmware/pulse_monitor`, choose **Seeed XIAO nRF52840**, and upload. If the port does not appear, press the reset button twice quickly.
+3. Decide whether readings may leave the unit. With `SEND_READINGS = false` in [`config.h`](firmware/pulse_monitor/config.h), they stay on the screen. See [privacy](#limits-and-cautions).
+4. Open `firmware/pulse_monitor`, choose **Seeed XIAO nRF52840**, and upload. If the port does not appear, press the reset button twice quickly.
+
+**Then give it the key of your home.** Until then it speaks with a key that is published in this repository, so anybody could pose as your sensor. On the receiver's page, open **Add a sensor** and press **Show the line**. With the sensor on USB, open the Serial Monitor, with line ending "New Line", send that line, and close the Serial Monitor again. You can do this now, before you close the case.
 
 The receiver needs the version from 25 December 2026 or later to show the names of the readings.
 
