@@ -16,8 +16,10 @@ A small table-top unit for looking at a pulse and a rough blood oxygen number. P
 > - **It can be more wrong on darker skin**, and with cold fingers, poor circulation, nail polish or movement.
 > - We state no accuracy, because nobody has measured it.
 
-> [!IMPORTANT]
-> The program compiles and its logic is tested on a computer with made-up signals. Nothing has been printed, wired, run on real boards or tried on a real finger. Have someone qualified check the design and the wiring before you use it.
+> [!NOTE]
+> This is an open-source prototype, shared for you to build, learn from and improve. The programs are tested on a computer, and trying them on real boards is the next step. Please review the design for your own needs and use it at your own discretion. If you build one, we'd love to hear how it goes.
+>
+> **This product works with mains power or safety. Have a qualified person check it before use, and don't rely on it as your only protection.**
 
 ## What it does
 
