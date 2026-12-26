@@ -4,6 +4,10 @@ A small table-top unit for looking at a pulse and a rough blood oxygen number. P
 
 ![The spot check unit, with the finger tunnel on the right](docs/images/pulse_monitor.png)
 
+![Top and bottom of the circuit board](docs/images/pcb.png)
+
+![The board with the radio boards on it](docs/images/pcb_assembled.png)
+
 > [!CAUTION]
 > **This is an uncertified proof of concept, not a medical device.** Do not use it to diagnose, to watch over a patient, or to decide about medicine or oxygen.
 >
@@ -116,9 +120,7 @@ The radio uses D1 to D5 and D8 to D10, so leave those free.
 
 ## Circuit board
 
-![Top and bottom of the circuit board](docs/images/pcb.png)
-
-![The board with the radio boards on it](docs/images/pcb_assembled.png)
+The pictures of the board are [at the top of this page](#pulse-and-oxygen-spot-check).
 
 The board replaces the wiring above. The radio boards are the same bought ones, the screen and the sensor stay on their own boards, and the program does not change.
 
