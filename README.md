@@ -127,6 +127,8 @@ The board replaces the wiring above. The radio boards are the same bought ones, 
 > [!IMPORTANT]
 > This board has been designed and checked on a computer only. Nobody has made or tested one. Have someone qualified review it before you order it.
 
+**Try its shape on paper first.** Print the [paper template](hardware/pcb/fabrication/pulse_monitor_paper_template.pdf) on A4 at 100 % ("Actual size"), check its rulers, stick it on card, cut it out and lay it in the printed case. It shows the outline, the screw holes and the height, not the circuit.
+
 The files are in [`hardware/pcb`](hardware/pcb): the KiCad 9 project, and in [`fabrication`](hardware/pcb/fabrication) the gerber files for the board maker, the parts list, the placement file, the [schematic](hardware/pcb/fabrication/pulse_monitor_schematic.pdf) and the [assembly drawing](hardware/pcb/fabrication/pulse_monitor_assembly_drawing.pdf). Order 2 layers, 1.6 mm thick, with a lead-free finish. The sockets and the two radio boards are soldered by hand. The five small parts can be too, or the board maker fits them. Compare the kit's sizes with the board before you order: the height of the LoRa board's sockets and the length of the pins are our estimates.
 
 | Socket | For | Pins, from pin 1 |
