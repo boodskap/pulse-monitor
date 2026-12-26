@@ -46,7 +46,7 @@ One unit costs about **₹2,520** in parts, plus about ₹250 for the case and a
 |---|---|---|
 | **Electronics** | | **2,520** |
 | Seeed XIAO nRF52840 with Wio-SX1262 kit, antenna included ([Robocraze](https://robocraze.com/products/seeed-studio-xiao-nrf52840-module-wio-sx1262-kit-for-meshtastic)) | 1 | 1,519 |
-| LiPo cell 103450, 3.7 V 1800 mAh, with protection ([Probots](https://probots.co.in/3-7v-1800mah-lipo-battery-103450-open-ended.html)) | 1 | 339 |
+| LiPo cell 103450, 3.7 V 1800 mAh, with protection board, at most 50.5 mm long over everything ([Probots](https://probots.co.in/3-7v-1800mah-lipo-battery-103450-open-ended.html)) | 1 | 339 |
 | MAX30102 board, "MH-ET LIVE" type, **with a pad to choose 1.8 V or 3.3 V pull-ups**. Shops list MAX30102 boards at about ₹140 to 270 | 1 | 200 (est.) |
 | OLED screen 0.96 inch, 128 × 64, I2C, 4 pins, SSD1306 ([Probots](https://probots.co.in/0-96-inch-128-x-64-spi-i2c-4pin-oled-blue-display-module-ssd1306-controller.html), ₹209 plus GST) | 1 | 247 |
 | Magnetic spring contact pair, 2-pin ([Probots](https://probots.co.in/2p-magnetic-spring-loaded-pogo-pin-male-female-connector-socket-2-54-mm-pitch-dip.html)) | 1 | 149 |
@@ -57,6 +57,8 @@ One unit costs about **₹2,520** in parts, plus about ₹250 for the case and a
 | M2.5 × 8 mm screws: 8 pan head, 8 countersunk | | 40 |
 | Thin wire, heat-shrink, foam tape, glue | | 100 |
 | **Only with the circuit board:** four M2 × 5 mm screws, two JST XH 4-pin plugs and sockets, one XH 2-pin, one PH 2-pin, two 1 × 7 pin rows, and [five small parts](hardware/pcb/fabrication/pulse_monitor_parts_list.csv). The board itself comes on top. Not in the totals above | | 150 (est.) |
+
+> **The battery cell's length:** ask the shop for it or measure it before you buy several: many are 51 to 54 mm and do not fit. Never press, bend or fold a cell to make it fit. If yours is longer, take type 103048 (48 x 30 x 10 mm, about 1500 mAh) or 103040 (40 x 30 x 10 mm, 1200 mAh), also with a protection board. The battery then lasts about a sixth or a third less.
 
 You also need a soldering iron, a multimeter, a USB-C cable and a USB charger.
 
